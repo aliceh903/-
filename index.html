@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="THE CLASSICAL OPUS — 古典鋼琴作曲家專題與名作典藏策展網站，收錄巴洛克、古典、浪漫與印象樂派大師生平、AI 樂曲意象畫廊與 Spotify 曲目賞析。">
+  <meta name="description" content="THE CLASSICAL OPUS — 古典鋼琴作曲家專題與名作典藏策展網站，收錄巴洛克、古典、浪漫與印象樂派大師生平、AI 樂曲意象畫廊與曲目賞析。">
   <title>THE CLASSICAL OPUS | Piano Repertoire Archive</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,7 +58,7 @@
           <button class="mood-pill" type="button" data-mood="明朗輕快" aria-pressed="false">#明朗輕快</button>
         </div>
       </div>
-      <div id="mood-results-area" class="mood-results-area hidden" aria-live="polite">
+      <div id="mood-results-area" class="mood-results-area hidden">
         <div id="mood-results-grid" class="mood-results-grid"></div>
       </div>
     </section>
@@ -126,12 +126,12 @@
         <!-- 左側：AI 樂曲專屬意境插畫 + Spotify 播放器 -->
         <div class="modal-art-col">
           <div class="artwork-frame">
-            <img id="modal-artwork-img" class="artwork-img hidden" alt="AI 樂曲意境插畫">
+            <img id="modal-artwork-img" class="artwork-img hidden" alt="">
             <canvas id="modal-artwork-canvas" class="artwork-canvas" width="560" height="420"></canvas>
             <span id="modal-art-style-badge" class="art-style-tag"></span>
           </div>
 
-          <!-- Spotify 嵌入式播放器區塊（僅於 trackId 已驗證填入時顯示並載入） -->
+          <!-- Spotify 嵌入式播放器區塊（僅於 trackId 已驗證填入時顯示） -->
           <div id="spotify-player-box" class="spotify-player-box hidden">
             <div class="spotify-box-header">
               <span class="spotify-status-label"><span aria-hidden="true">♫</span> SPOTIFY SALON STREAM</span>
