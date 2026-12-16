@@ -1,6 +1,6 @@
 /**
  * THE CLASSICAL OPUS - Piano Repertoire Archive
- * 包含 12 位古典鋼琴大師典藏、AI 意象畫廊與 Spotify 曲目自動播放整合
+ * 所有 spotifyTrackId 均已清空為 ""（尚未驗證），待實際開啟 Spotify 頁面核對後填入 22 碼 Track ID。
  */
 const MAESTROS = [
   {
@@ -17,7 +17,7 @@ const MAESTROS = [
         title: "Ballade No. 1 in G minor",
         titleZh: "G 小調第一號敘事曲",
         opus: "OP. 23",
-        spotifyTrackId: "5oYJMKqtSgGGcvF1sSf7oZ",
+        spotifyTrackId: "",
         moods: ["激昂澎湃", "詩意冥想"],
         story: "蕭邦在異鄉聽聞波蘭起義失敗後，將對祖國的深切思念與悲壯史詩化為音符，受詩人密茨凱維奇作品啟發，開創了器樂『敘事曲』這一全新體裁。",
         listeningFocus: "從開頭如說書人緩緩揭開序幕的宣敘調，到中段璀璨輝煌的華爾滋舞動，最終迎來排山倒海般的戲劇性急板尾聲。",
@@ -30,7 +30,7 @@ const MAESTROS = [
         title: "Nocturne in C-sharp minor",
         titleZh: "升 C 小調夜曲（遺作）",
         opus: "OP. POSTH.",
-        spotifyTrackId: "2zME8Ujxngrh4HUc2RSf80",
+        spotifyTrackId: "",
         moods: ["深夜放鬆", "詩意冥想", "優雅浪漫"],
         story: "蕭邦於一八三〇年離開祖國前夕獻給姊姊路德維卡的作品，旋律如泣如訴、純淨哀婉，在電影《戰地琴人》中成為撫慰靈魂的永恆象徵。",
         listeningFocus: "聆聽開頭靜謐而深沉的和弦序奏後，右手緩緩唱出的微苦旋律，以及結尾處如晶瑩淚珠般輕盈滑落的音階。",
@@ -43,7 +43,7 @@ const MAESTROS = [
         title: 'Polonaise "Heroic" in A-flat major',
         titleZh: "降 A 大調波蘭舞曲《英雄》",
         opus: "OP. 53",
-        spotifyTrackId: "4Phjc732ZJc6In2gHETidu",
+        spotifyTrackId: "",
         moods: ["激昂澎湃"],
         story: "蕭邦對祖國波蘭昔日榮光的壯麗禮讚，全曲充滿騎士般的驕傲、尊嚴與不可撼動的英雄氣概。",
         listeningFocus: "中段左手持續不斷的八度音型宛如千軍萬馬的鐵蹄聲由遠而近，氣勢磅礴令人熱血沸騰。",
@@ -56,7 +56,7 @@ const MAESTROS = [
         title: "Piano Concerto No. 1 in E minor",
         titleZh: "E 小調第一號鋼琴協奏曲（第二樂章：浪漫曲）",
         opus: "OP. 11",
-        spotifyTrackId: "0nFiXjQUmqZJnskf6nKi70",
+        spotifyTrackId: "",
         moods: ["優雅浪漫", "詩意冥想"],
         story: "二十歲告別華沙前的青春鉅作，蕭邦形容第二樂章『浪漫曲』宛如在春日溫柔月光下，回望心中最珍視的初戀記憶。",
         listeningFocus: "第二樂章弦樂加上弱音器營造出如夢似幻的銀色薄霧，鋼琴則在其中唱出無比純真深情的夜曲旋律。",
@@ -81,7 +81,7 @@ const MAESTROS = [
         title: "The Well-Tempered Clavier, Book I",
         titleZh: "《平均律鋼琴曲集》第一冊（C 大調前奏曲）",
         opus: "BWV 846",
-        spotifyTrackId: "1C18pX8E3N07nYunN1TH7G",
+        spotifyTrackId: "",
         moods: ["深夜放鬆", "詩意冥想"],
         story: "包含全部二十四個大小調的前奏曲與賦格，開篇 C 大調前奏曲以純淨的分解和弦如晨光穿透教堂彩繪玻璃般撫慰人心。",
         listeningFocus: "專注於每一小節和聲的緩慢推移，感受雙手如同水波漣漪般均勻流淌的共鳴。",
@@ -94,7 +94,7 @@ const MAESTROS = [
         title: "Goldberg Variations (Aria)",
         titleZh: "《郭德堡變奏曲》詠嘆調",
         opus: "BWV 988",
-        spotifyTrackId: "5bu9A6uphPWg39RC3ZKeku",
+        spotifyTrackId: "",
         moods: ["深夜放鬆", "詩意冥想"],
         story: "以一首安詳的薩拉班德詠嘆調為核心展開三十段變奏，最終再次回歸最初的詠嘆調，象徵生命的圓滿循環。",
         listeningFocus: "留意低音聲部穩健的下行旋律線，以及高音部如珍珠般細膩的裝飾音。",
@@ -107,7 +107,7 @@ const MAESTROS = [
         title: "Italian Concerto in F major",
         titleZh: "F 大調《義大利協奏曲》",
         opus: "BWV 971",
-        spotifyTrackId: "3p25lOYTwUfbxGxopnNy6s",
+        spotifyTrackId: "",
         moods: ["明朗輕快", "優雅浪漫"],
         story: "僅以單台雙層鍵盤模擬管弦樂團與獨奏的協奏對比，明朗輝煌、充滿義大利陽光朝氣。",
         listeningFocus: "第一樂章強音合奏與輕巧獨奏段落之間的鮮明對話，展現極致的節奏活力。",
@@ -132,7 +132,7 @@ const MAESTROS = [
         title: 'Piano Sonata No. 14 "Moonlight"',
         titleZh: "升 C 小調第 14 號鋼琴奏鳴曲《月光》",
         opus: "OP. 27, NO. 2",
-        spotifyTrackId: "3ilnnpmMMpp863r2X0EHQK",
+        spotifyTrackId: "",
         moods: ["深夜放鬆", "詩意冥想", "激昂澎湃"],
         story: "德國詩人雷爾施塔布形容首樂章『宛如瑞士琉森湖月光下搖曳的小船』，第三樂章則化為電閃雷鳴般的激情風暴。",
         listeningFocus: "第一樂章感受右手持續不斷的溫柔三連音與左手深沉低音，體驗靜謐月夜的冥想感。",
@@ -145,7 +145,7 @@ const MAESTROS = [
         title: 'Piano Sonata No. 8 "Pathétique"',
         titleZh: "C 小調第 8 號鋼琴奏鳴曲《悲愴》",
         opus: "OP. 13",
-        spotifyTrackId: "1BODUrT21FF2DTkmhmXYxG",
+        spotifyTrackId: "",
         moods: ["激昂澎湃", "優雅浪漫"],
         story: "創作於貝多芬剛察覺聽力衰退之際，以極具戲劇性的重擊和弦開啟全曲，第二樂章則寫下無比溫暖崇高的歌唱旋律。",
         listeningFocus: "第二樂章〈如歌的慢板〉猶如大提琴般的溫暖音色，是撫慰人心靈的經典樂段。",
@@ -158,7 +158,7 @@ const MAESTROS = [
         title: 'Piano Concerto No. 5 "Emperor"',
         titleZh: "降 E 大調第 5 號鋼琴協奏曲《皇帝》",
         opus: "OP. 73",
-        spotifyTrackId: "29MPCaJXtOFrsaG8ZnYfOQ",
+        spotifyTrackId: "",
         moods: ["激昂澎湃"],
         story: "一八〇九年維也納遭圍困砲轟期間完成，貝多芬在戰火聲中寫下這部光芒萬丈、氣勢磅礴的王者之作。",
         listeningFocus: "第二樂章如聖詠般寧靜崇高，接續終樂章凱旋慶典般的輝煌舞動。",
@@ -183,7 +183,7 @@ const MAESTROS = [
         title: "Clair de lune (Suite bergamasque)",
         titleZh: "《貝加馬斯克組曲》第三樂章〈月光〉",
         opus: "L. 75",
-        spotifyTrackId: "3rEAgj9UEBhYeUOC4wrF0Z",
+        spotifyTrackId: "",
         moods: ["深夜放鬆", "詩意冥想", "優雅浪漫"],
         story: "靈感取自象徵派詩人魏爾倫同名詩作《月光》，透過精妙的延音踏板控制，讓和弦在空氣中融合為銀藍色月光薄霧。",
         listeningFocus: "聆聽開頭溫柔下降的三度音程與極弱觸鍵，感受音符失去節拍邊界後的漂浮感。",
@@ -196,7 +196,7 @@ const MAESTROS = [
         title: "La fille aux cheveux de lin",
         titleZh: "《前奏曲》第一冊〈亞麻色頭髮的少女〉",
         opus: "L. 117, NO. 8",
-        spotifyTrackId: "06dYnp6fvKBDu1mlCYZVRJ",
+        spotifyTrackId: "",
         moods: ["優雅浪漫", "詩意冥想", "深夜放鬆"],
         story: "以簡潔的五聲音階與透明和聲，勾勒出清晨坐在苜蓿花叢中的純真少女剪影，純淨無瑕。",
         listeningFocus: "單純如民謠般的獨奏旋律逐漸融入溫暖平行和弦，彷彿清晨第一道陽光灑落草地。",
@@ -209,7 +209,7 @@ const MAESTROS = [
         title: "Jardins sous la pluie (Estampes)",
         titleZh: "《版畫》第三首〈雨中花園〉",
         opus: "L. 100, NO. 3",
-        spotifyTrackId: "382j5Cc3nYQWAolNqtrE9V",
+        spotifyTrackId: "",
         moods: ["明朗輕快", "詩意冥想"],
         story: "以晶瑩剔透的快速音群模擬夏日陣雨灑落巴黎庭園樹葉的靈動聲響，巧妙隱藏兩首法國古老童謠。",
         listeningFocus: "感受高音區輕巧靈動的雨滴聲響，以及雨過天晴後陽光穿透雲層時的明亮和弦。",
@@ -234,7 +234,7 @@ const MAESTROS = [
         title: 'Piano Sonata No. 11 "Alla Turca"',
         titleZh: "A 大調第 11 號鋼琴奏鳴曲（附〈土耳其進行曲〉）",
         opus: "K. 331",
-        spotifyTrackId: "6iTdKMuUmoKOgYPc0KI4Go",
+        spotifyTrackId: "",
         moods: ["明朗輕快", "優雅浪漫"],
         story: "以溫柔如搖籃曲的主題變奏曲開場，並以風靡全世界的〈土耳其進行曲〉華麗收尾，充滿宮廷歡騰氣息。",
         listeningFocus: "終樂章左手模擬土耳其軍樂隊的大鼓與鈸聲，右手則是晶瑩剔透的短倚音裝飾。",
@@ -247,7 +247,7 @@ const MAESTROS = [
         title: "Piano Concerto No. 20 in D minor",
         titleZh: "D 小調第 20 號鋼琴協奏曲",
         opus: "K. 466",
-        spotifyTrackId: "7HSs4srn1qnZhh7WRWBVOk",
+        spotifyTrackId: "",
         moods: ["激昂澎湃", "詩意冥想"],
         story: "莫札特少數以小調創作的鋼琴協奏曲，充滿狂飆突進般的戲劇張力，深受貝多芬推崇並為其撰寫華彩樂段。",
         listeningFocus: "感受緊湊急促的節奏張力與鋼琴獨奏和管弦樂團之間的戲劇對話。",
@@ -260,7 +260,7 @@ const MAESTROS = [
         title: "Fantasia in C minor",
         titleZh: "C 小調鋼琴幻想曲",
         opus: "K. 475",
-        spotifyTrackId: "2ycQcWzhsOGbU6vJ44W4xk",
+        spotifyTrackId: "",
         moods: ["深夜放鬆", "詩意冥想"],
         story: "擺脫嚴格曲式束縛的自由即興結晶，如同在深夜獨自一人對著星空的內心獨白。",
         listeningFocus: "感受樂曲在靜謐沉思與突然爆發的激情之間自由切換。",
@@ -285,7 +285,7 @@ const MAESTROS = [
         title: "Piano Sonata in E-flat major",
         titleZh: "降 E 大調第 52 號鋼琴奏鳴曲",
         opus: "HOB. XVI:52",
-        spotifyTrackId: "0h5k7XNIg57qfULPWzFDyZ",
+        spotifyTrackId: "",
         moods: ["激昂澎湃", "明朗輕快"],
         story: "受英國新型大鋼琴渾厚音色啟發而寫的晚期巔峰鉅作，被譽為『交響曲規模的鋼琴奏鳴曲』。",
         listeningFocus: "第一樂章開頭莊嚴輝煌的厚實和弦極具震撼力，展現古典奏鳴曲式的嚴謹活力。",
@@ -298,7 +298,7 @@ const MAESTROS = [
         title: "Variations in F minor",
         titleZh: "F 小調鋼琴變奏曲",
         opus: "HOB. XVII:6",
-        spotifyTrackId: "08BIJHk1ca8UCA31iDeeUY",
+        spotifyTrackId: "",
         moods: ["詩意冥想", "深夜放鬆"],
         story: "雙主題交替變奏傑作，深刻流露海頓晚年內斂而真摯的哲思與溫柔慰藉。",
         listeningFocus: "聆聽小調沉思與大調溫暖交替出現時的細膩情感變化。",
@@ -323,7 +323,7 @@ const MAESTROS = [
         title: "Impromptu in G-flat major",
         titleZh: "降 G 大調即興曲",
         opus: "D. 899, NO. 3",
-        spotifyTrackId: "0nqsAmiXHOL7AR087vWnmc",
+        spotifyTrackId: "",
         moods: ["深夜放鬆", "優雅浪漫", "詩意冥想"],
         story: "沒有任何戲劇衝突，只有無盡的溫柔、寬恕與如歌劇女高音般綿長的歌唱線條。",
         listeningFocus: "右手小指唱出長線條主旋律，同時內聲部撥動如微風拂過水面的伴奏音型。",
@@ -336,7 +336,7 @@ const MAESTROS = [
         title: 'Fantasy in C major "Wanderer"',
         titleZh: "C 大調《流浪者幻想曲》",
         opus: "D. 760 / OP. 15",
-        spotifyTrackId: "3x7anO4bZVBafVf7RqRBCr",
+        spotifyTrackId: "",
         moods: ["激昂澎湃"],
         story: "四個樂章無間斷相連並貫穿同一核心動機，寫盡漂泊天涯的壯闊與熱情。",
         listeningFocus: "聆聽慢板變奏樂章中深沉如詩的流浪者主題，感受浪漫派孤獨旅人的心境。",
@@ -361,7 +361,7 @@ const MAESTROS = [
         title: "Liebesträume No. 3",
         titleZh: "《愛之夢》第三首（降 A 大調夜曲）",
         opus: "S. 541, NO. 3",
-        spotifyTrackId: "5ZBTynkGBcomqz4q3tf2LA",
+        spotifyTrackId: "",
         moods: ["優雅浪漫", "深夜放鬆"],
         story: "由藝術歌曲改編而成，如歌的旋律在華麗琶音烘托下綻放熾熱深情。",
         listeningFocus: "中音區醇厚如大提琴般的主旋律緩緩浮現，攀升至燦爛華彩後歸於寧靜。",
@@ -374,7 +374,7 @@ const MAESTROS = [
         title: "Sonata in B minor",
         titleZh: "B 小調鋼琴奏鳴曲",
         opus: "S. 178",
-        spotifyTrackId: "7jCzqR24dPv6VJNyBqVMK7",
+        spotifyTrackId: "",
         moods: ["激昂澎湃", "詩意冥想"],
         story: "單樂章宏偉結構融合主題變形手法，探討人性掙扎與救贖的哲學史詩。",
         listeningFocus: "全曲由三個短小動機千變萬化發展而成，展現交響詩般的戲劇張力。",
@@ -399,7 +399,7 @@ const MAESTROS = [
         title: "Träumerei (Kinderszenen)",
         titleZh: "《兒時情景》第七首〈夢幻曲〉",
         opus: "OP. 15, NO. 7",
-        spotifyTrackId: "6HDCGFtM93FnwyEP7t7QfA",
+        spotifyTrackId: "",
         moods: ["深夜放鬆", "優雅浪漫", "詩意冥想"],
         story: "成人在安靜時刻對童年純真時光的溫柔回望，旋律純淨溫柔、深入人心。",
         listeningFocus: "旋律線條如同一道緩緩升起又溫柔落下的金色弧線，每次轉調都帶著甜蜜懷舊。",
@@ -412,7 +412,7 @@ const MAESTROS = [
         title: "Fantasie in C major",
         titleZh: "C 大調幻想曲",
         opus: "OP. 17",
-        spotifyTrackId: "5Rv5iKvwNRrfi0VeGZ6Q7x",
+        spotifyTrackId: "",
         moods: ["激昂澎湃", "優雅浪漫"],
         story: "熱戀克拉拉期間寫下的深情宣言，首樂章隱藏著貝多芬《致遠方的愛人》旋律密碼。",
         listeningFocus: "第一樂章熱烈奔放的浪潮之後，尾聲轉入無比溫柔的慢板。",
@@ -437,7 +437,7 @@ const MAESTROS = [
         title: "Three Romances",
         titleZh: "三首浪漫曲",
         opus: "OP. 11",
-        spotifyTrackId: "7cy55GfNoYvTsGAIQ1VLUE",
+        spotifyTrackId: "",
         moods: ["優雅浪漫", "深夜放鬆"],
         story: "巴黎巡演期間創作的詩意小品，將對羅伯特的思念與女性音樂家的獨立精神融入旋律。",
         listeningFocus: "聆聽如夜曲般深情的歌唱旋律，感受德國浪漫派沙龍音樂的典雅氣質。",
@@ -450,7 +450,7 @@ const MAESTROS = [
         title: "Piano Concerto in A minor",
         titleZh: "A 小調鋼琴協奏曲",
         opus: "OP. 7",
-        spotifyTrackId: "58E38lTcz9hkMhA2Suwijn",
+        spotifyTrackId: "",
         moods: ["激昂澎湃", "優雅浪漫"],
         story: "十四歲起創作的驚人之作，由孟德爾頌指揮首演，第二樂章以大提琴與鋼琴深情二重奏貫穿。",
         listeningFocus: "聆聽鋼琴與弦樂團之間充滿戲劇張力與詩意的對話。",
@@ -475,7 +475,7 @@ const MAESTROS = [
         title: "Keyboard Sonata in D minor",
         titleZh: "D 小調鍵盤奏鳴曲",
         opus: "K. 141 / L. 422",
-        spotifyTrackId: "31evikehnsdrRj2fGWYEkG",
+        spotifyTrackId: "",
         moods: ["激昂澎湃", "明朗輕快"],
         story: "受西班牙佛朗明哥吉他節奏啟發，以疾風驟雨般的快速同音輪指展現驚人鍵盤爆發力。",
         listeningFocus: "聆聽開頭精準熱烈的同音反覆音型，感受鋼琴模擬吉他掃弦的打擊感。",
@@ -488,7 +488,7 @@ const MAESTROS = [
         title: "Keyboard Sonata in E major",
         titleZh: "E 大調鍵盤奏鳴曲",
         opus: "K. 380 / L. 23",
-        spotifyTrackId: "1OKtT11Vp0ufJdSYBrMTgf",
+        spotifyTrackId: "",
         moods: ["優雅浪漫", "明朗輕快"],
         story: "宛如一場從遠方緩緩走近又漸行漸遠的皇室狩獵號角隊伍，充滿貴族從容與幽默。",
         listeningFocus: "留意高音聲部模仿法國號與鐘聲的清脆五度音程。",
@@ -513,7 +513,7 @@ const MAESTROS = [
         title: "The School of Velocity",
         titleZh: "《鋼琴流暢練習曲》",
         opus: "OP. 299",
-        spotifyTrackId: "0TGNZpanbsWD3aU4XEsu1B",
+        spotifyTrackId: "",
         moods: ["明朗輕快"],
         story: "將維也納古典樂派的清晰觸鍵哲學濃縮於四十首練習曲中，讓快速音符如珍珠般均勻晶瑩。",
         listeningFocus: "留意快速音階跑動中隱藏的旋律骨架與輕盈呼吸感。",
@@ -526,7 +526,7 @@ const MAESTROS = [
         title: "The Art of Finger Dexterity",
         titleZh: "《手指靈巧練習曲》",
         opus: "OP. 740",
-        spotifyTrackId: "6LHbCsU3Xh1nlQ2kWwCtgJ",
+        spotifyTrackId: "",
         moods: ["激昂澎湃", "明朗輕快"],
         story: "針對高階演奏技術設計的五十首音樂會級練習曲，為浪漫派炫技鋪路。",
         listeningFocus: "感受左右手高速交錯與華麗琶音所織就的璀璨音響流。",
@@ -550,13 +550,13 @@ let lastFocusedElement = null;
 // Spotify IFrame API 控制器狀態
 let spotifyIframeApi = null;
 let spotifyEmbedController = null;
-let pendingSpotifyUri = null;
+let pendingSpotifyTrackId = null;
 let isSpotifyReady = false;
 
 window.onSpotifyIframeApiReady = (IFrameAPI) => {
   spotifyIframeApi = IFrameAPI;
-  if (pendingSpotifyUri) {
-    loadAndPlaySpotifyTrack(pendingSpotifyUri);
+  if (pendingSpotifyTrackId) {
+    loadAndPlaySpotifyTrack(pendingSpotifyTrackId);
   }
 };
 
@@ -596,21 +596,40 @@ const modalComposerSub = document.getElementById("modal-composer-sub");
 const modalMoodPills = document.getElementById("modal-mood-pills");
 const modalStoryText = document.getElementById("modal-story-text");
 const modalListeningText = document.getElementById("modal-listening-text");
+
+const spotifyPlayerBox = document.getElementById("spotify-player-box");
 const spotifyEmbedMount = document.getElementById("spotify-embed-mount");
 const spotifyExternalLink = document.getElementById("spotify-external-link");
+const spotifyUnverifiedNotice = document.getElementById("spotify-unverified-notice");
 
 // =========================================
-// Spotify 自動播放控制核心
+// Spotify 安全驗證與播放控制核心
 // =========================================
-function loadAndPlaySpotifyTrack(trackId) {
-  if (!trackId) return;
+function isValidSpotifyTrackId(trackId) {
+  return typeof trackId === "string" && /^[A-Za-z0-9]{22}$/.test(trackId.trim());
+}
+
+function loadAndPlaySpotifyTrack(rawTrackId) {
+  const trackId = (rawTrackId || "").trim();
+
+  // 若尚未驗證（留空或非合法 22 碼 Track ID），立即停止播放並隱藏播放器，絕不載入錯誤音樂
+  if (!isValidSpotifyTrackId(trackId)) {
+    pauseSpotifyPlayback();
+    pendingSpotifyTrackId = null;
+    spotifyPlayerBox.classList.add("hidden");
+    spotifyUnverifiedNotice.classList.remove("hidden");
+    return;
+  }
+
+  spotifyUnverifiedNotice.classList.add("hidden");
+  spotifyPlayerBox.classList.remove("hidden");
+
   const spotifyUri = `spotify:track:${trackId}`;
   const webUrl = `https://open.spotify.com/track/${trackId}`;
   spotifyExternalLink.href = webUrl;
 
-  // 若 Spotify IFrame API 尚未載入完成，先暫存待播 URI 並顯示備援標準 iframe
   if (!spotifyIframeApi) {
-    pendingSpotifyUri = trackId;
+    pendingSpotifyTrackId = trackId;
     while (spotifyEmbedMount.firstChild) {
       spotifyEmbedMount.removeChild(spotifyEmbedMount.firstChild);
     }
@@ -626,22 +645,21 @@ function loadAndPlaySpotifyTrack(trackId) {
     return;
   }
 
-  // 若已建立官方 EmbedController，直接動態切換曲目並觸發自動播放
   if (spotifyEmbedController) {
+    pauseSpotifyPlayback();
     spotifyEmbedController.loadEntity(spotifyUri);
     if (isSpotifyReady) {
       window.setTimeout(() => {
         try {
           spotifyEmbedController.play();
         } catch (err) {
-          // 瀏覽器自動播放策略備援
+          // 若瀏覽器政策限制自動播放，保留手動播放介面
         }
       }, 250);
     }
     return;
   }
 
-  // 首次初始化官方 Spotify EmbedController（深色沙龍主題 theme: "dark", 緊湊高度 80px）
   while (spotifyEmbedMount.firstChild) {
     spotifyEmbedMount.removeChild(spotifyEmbedMount.firstChild);
   }
@@ -662,7 +680,7 @@ function loadAndPlaySpotifyTrack(trackId) {
       try {
         controller.play();
       } catch (err) {
-        // 瀏覽器政策阻擋時維持待機狀態
+        // 若瀏覽器政策限制自動播放，保留手動播放介面
       }
     });
   });
@@ -673,7 +691,7 @@ function pauseSpotifyPlayback() {
     try {
       spotifyEmbedController.pause();
     } catch (err) {
-      // 忽略尚未開始播放的暫停呼叫
+      // 忽略尚未啟動之暫停呼叫
     }
   }
 }
@@ -838,7 +856,6 @@ function openArtworkModal(maestro, work) {
     paintProceduralArt(modalArtworkCanvas, work, maestro.filterEra);
   }
 
-  // 載入並自動播放該曲目對應的 Spotify 音軌
   loadAndPlaySpotifyTrack(work.spotifyTrackId);
 
   copyPromptBtn.textContent = "複製提示詞";
@@ -921,7 +938,7 @@ function renderMoodRecommendations(mood) {
 
     const sub = document.createElement("div");
     sub.className = "rec-sub";
-    sub.textContent = `${work.titleZh} · 點擊賞析與播放 ↗`;
+    sub.textContent = `${work.titleZh} · 點擊開啟賞析 ↗`;
 
     card.appendChild(top);
     card.appendChild(title);
@@ -1005,7 +1022,7 @@ function renderShowcase(maestro, animate = true) {
       li.className = "masterpiece-row";
       li.setAttribute("tabindex", "0");
       li.setAttribute("role", "button");
-      li.setAttribute("aria-label", `開啟 ${work.title} 意象賞析並播放音樂`);
+      li.setAttribute("aria-label", `開啟 ${work.title} 意象賞析`);
 
       const nameSpan = document.createElement("span");
       nameSpan.className = "work-name-text";
