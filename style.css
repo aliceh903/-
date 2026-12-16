@@ -753,6 +753,17 @@ body {
   overflow: hidden;
 }
 
+.spotify-unverified-notice {
+  margin-top: 0.95rem;
+  background: var(--inner-box-bg);
+  border: 1px dashed rgba(212, 175, 55, 0.25);
+  border-radius: 10px;
+  padding: 0.7rem 0.95rem;
+  font-size: 0.85rem;
+  color: var(--text-muted-gold);
+  font-style: italic;
+}
+
 .prompt-card {
   margin-top: 0.9rem;
   background: var(--inner-box-bg);
