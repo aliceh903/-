@@ -1,0 +1,902 @@
+/* =========================================
+   1. Design Tokens & Color Palette
+   ========================================= */
+:root {
+  --bg-core: #0c0e12;
+  --bg-radial: radial-gradient(ellipse at 50% 10%, #1a1f29 0%, #0c0e12 80%);
+  --gold-primary: #d4af37;
+  --gold-soft: #f7e7be;
+  --gold-glow: rgba(212, 175, 55, 0.25);
+  --card-bg: rgba(22, 27, 36, 0.85);
+  --card-selected-bg: linear-gradient(135deg, rgba(66, 56, 30, 0.72) 0%, rgba(28, 31, 38, 0.92) 100%);
+  --inner-box-bg: rgba(12, 14, 19, 0.72);
+  --text-ivory: #ede8df;
+  --text-muted-gold: #a39e94;
+  --border-subtle: rgba(212, 175, 55, 0.18);
+  --border-active: rgba(212, 175, 55, 0.75);
+
+  --font-display: 'Cinzel', 'Noto Serif TC', serif;
+  --font-body: 'Cormorant Garamond', 'Noto Serif TC', 'Georgia', serif;
+}
+
+/* =========================================
+   2. Reset & Base Canvas
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-core);
+  background-image: var(--bg-radial);
+  background-attachment: fixed;
+  color: var(--text-ivory);
+  font-family: var(--font-body);
+  line-height: 1.75;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#notes-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.page-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.25rem 2.25rem 3.5rem;
+}
+
+/* =========================================
+   3. Top Header
+   ========================================= */
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand-clef {
+  font-size: 3.1rem;
+  line-height: 1;
+  color: var(--gold-primary);
+  text-shadow: 0 0 18px var(--gold-glow);
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-kicker {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--text-muted-gold);
+  margin-bottom: 0.15rem;
+}
+
+.brand-main {
+  font-family: var(--font-display);
+  font-size: 1.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--gold-soft);
+  line-height: 1.1;
+}
+
+.header-right-group {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.mood-toggle-pill {
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  letter-spacing: 0.06em;
+  color: var(--gold-soft);
+  background: rgba(22, 27, 36, 0.75);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.38rem 1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.mood-toggle-pill:hover,
+.mood-toggle-pill[aria-expanded="true"] {
+  border-color: var(--gold-primary);
+  background: rgba(212, 175, 55, 0.14);
+  box-shadow: 0 0 14px var(--gold-glow);
+}
+
+.score-signature {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--gold-primary);
+}
+
+.time-signature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--gold-primary);
+}
+
+.tempo-text {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--text-muted-gold);
+  letter-spacing: 0.03em;
+}
+
+/* =========================================
+   4. Mood Curator Drawer
+   ========================================= */
+.mood-panel {
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 1.25rem 1.6rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+.mood-panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.mood-panel-label {
+  font-size: 0.96rem;
+  color: var(--gold-soft);
+  letter-spacing: 0.04em;
+}
+
+.mood-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.mood-pill {
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  color: var(--text-ivory);
+  background: rgba(12, 14, 18, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.3rem 0.95rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.mood-pill:hover {
+  border-color: var(--gold-primary);
+  color: var(--gold-soft);
+}
+
+.mood-pill.active,
+.mood-pill[aria-pressed="true"] {
+  background: var(--gold-primary);
+  color: #0c0e12;
+  font-weight: 700;
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 14px var(--gold-glow);
+}
+
+.mood-results-area {
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.mood-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 0.85rem;
+}
+
+.mood-rec-card {
+  background: rgba(12, 14, 18, 0.78);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.mood-rec-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-primary);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 12px var(--gold-glow);
+}
+
+.rec-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  color: var(--gold-primary);
+  margin-bottom: 0.25rem;
+}
+
+.rec-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-ivory);
+}
+
+.rec-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted-gold);
+  margin-top: 0.2rem;
+}
+
+/* =========================================
+   5. Main Two-Column Grid (1.25fr : 1fr)
+   ========================================= */
+.curatorial-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+/* =========================================
+   6. Left Showcase Card
+   ========================================= */
+.showcase-card {
+  position: relative;
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 2.5rem 2.6rem 2.35rem;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.6);
+}
+
+.corner-ornament {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 24px;
+  height: 24px;
+  border-top: 1.5px solid var(--gold-primary);
+  border-left: 1.5px solid var(--gold-primary);
+  pointer-events: none;
+}
+
+.corner-ornament::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 14px;
+  height: 14px;
+  border-top: 1px solid rgba(212, 175, 55, 0.55);
+  border-left: 1px solid rgba(212, 175, 55, 0.55);
+}
+
+.showcase-inner {
+  transition: opacity 0.26s ease, transform 0.26s ease;
+}
+
+.showcase-inner.is-transitioning {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.showcase-top-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  padding-left: 1.1rem;
+}
+
+.era-label {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+}
+
+.years-label {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--text-muted-gold);
+  letter-spacing: 0.04em;
+}
+
+.maestro-en-title {
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  line-height: 1.18;
+  text-shadow: 0 2px 20px rgba(212, 175, 55, 0.18);
+}
+
+.maestro-zh-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  color: var(--text-muted-gold);
+  letter-spacing: 0.08em;
+  margin-top: 0.35rem;
+}
+
+.staff-lines {
+  width: 100%;
+  height: 17px;
+  margin: 1.35rem 0 1.5rem;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(212, 175, 55, 0.35) 0px,
+    rgba(212, 175, 55, 0.35) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+.staff-lines.compact {
+  margin: 1.1rem 0 1.25rem;
+}
+
+.maestro-quote {
+  font-family: var(--font-body);
+  font-size: 1.16rem;
+  font-style: italic;
+  color: var(--gold-soft);
+  border-left: 2.5px solid var(--gold-primary);
+  padding: 0.2rem 0 0.2rem 1.25rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.75;
+}
+
+.maestro-bio {
+  font-size: 1.06rem;
+  color: var(--text-ivory);
+  line-height: 1.85;
+  margin-bottom: 1.85rem;
+  text-align: justify;
+}
+
+.masterpieces-box {
+  background: var(--inner-box-bg);
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  border-radius: 12px;
+  padding: 1.45rem 1.65rem;
+}
+
+.masterpieces-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.masterpieces-title {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--gold-primary);
+}
+
+.masterpieces-tip {
+  font-size: 0.8rem;
+  color: var(--text-muted-gold);
+  font-style: italic;
+}
+
+.masterpieces-list {
+  list-style: none;
+}
+
+.masterpiece-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.78rem 0.4rem;
+  border-bottom: 1px dashed rgba(212, 175, 55, 0.14);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.masterpiece-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0.25rem;
+}
+
+.masterpiece-row:hover,
+.masterpiece-row:focus-visible {
+  background: rgba(212, 175, 55, 0.08);
+  padding-left: 0.75rem;
+  outline: none;
+}
+
+.work-name-text {
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  color: var(--text-ivory);
+  transition: color 0.2s ease;
+}
+
+.masterpiece-row:hover .work-name-text {
+  color: var(--gold-soft);
+}
+
+.work-opus-text {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gold-primary);
+  white-space: nowrap;
+}
+
+/* =========================================
+   7. Right Column: Maestro Gallery
+   ========================================= */
+.gallery-column {
+  padding-top: 0.15rem;
+}
+
+.era-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.65rem;
+}
+
+.era-pill {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-muted-gold);
+  background: rgba(22, 27, 36, 0.65);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.45rem 1.05rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.era-pill:hover {
+  color: var(--gold-soft);
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+.era-pill.active,
+.era-pill[aria-selected="true"] {
+  color: var(--gold-soft);
+  background: rgba(212, 175, 55, 0.16);
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 14px var(--gold-glow);
+}
+
+.gallery-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.75rem;
+}
+
+.gallery-heading {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--gold-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.gallery-instruction {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--text-muted-gold);
+}
+
+.gallery-divider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin-bottom: 1.25rem;
+}
+
+.maestro-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.95rem;
+}
+
+.maestro-card {
+  background: rgba(22, 27, 36, 0.65);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.maestro-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 175, 55, 0.5);
+  background: rgba(30, 36, 48, 0.85);
+}
+
+.maestro-card:focus-visible {
+  outline: 2px solid var(--gold-primary);
+  outline-offset: 2px;
+}
+
+.maestro-card.selected {
+  background: var(--card-selected-bg);
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 22px rgba(212, 175, 55, 0.18);
+}
+
+.card-en-name {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-ivory);
+  line-height: 1.35;
+}
+
+.maestro-card.selected .card-en-name {
+  color: var(--gold-soft);
+}
+
+.card-era-sub {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--text-muted-gold);
+  margin-top: 0.25rem;
+}
+
+/* =========================================
+   8. AI Artwork Gallery Modal & Spotify Embed Player
+   ========================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(6, 8, 11, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: fadeIn 0.22s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #141821;
+  border: 1px solid var(--border-active);
+  border-radius: 16px;
+  padding: 2.35rem 2.5rem;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), 0 0 36px var(--gold-glow);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.2rem;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(12, 14, 18, 0.85);
+  border: 1px solid var(--border-subtle);
+  color: var(--gold-soft);
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.modal-close-btn:hover {
+  border-color: var(--gold-primary);
+  background: var(--gold-primary);
+  color: #0c0e12;
+}
+
+.modal-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.artwork-frame {
+  position: relative;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 10px;
+  padding: 0.4rem;
+  background: #0c0e12;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+.artwork-img,
+.artwork-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+.art-style-tag {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--gold-soft);
+  background: rgba(12, 14, 18, 0.82);
+  border: 1px solid var(--border-subtle);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+/* Spotify 播放器黑金外框 */
+.spotify-player-box {
+  margin-top: 0.95rem;
+  background: var(--inner-box-bg);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.spotify-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.spotify-status-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--gold-primary);
+}
+
+.spotify-open-link {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--text-muted-gold);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.spotify-open-link:hover {
+  color: var(--gold-soft);
+}
+
+.spotify-embed-mount {
+  min-height: 80px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.prompt-card {
+  margin-top: 0.9rem;
+  background: var(--inner-box-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+}
+
+.prompt-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+
+.prompt-title {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--gold-primary);
+}
+
+.copy-prompt-btn {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--gold-soft);
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.12rem 0.65rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.copy-prompt-btn:hover {
+  background: var(--gold-primary);
+  color: #0c0e12;
+}
+
+.prompt-content {
+  font-size: 0.86rem;
+  font-style: italic;
+  color: var(--text-muted-gold);
+  line-height: 1.55;
+}
+
+.modal-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.45rem;
+  padding-left: 1.1rem;
+}
+
+.opus-badge {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  color: var(--text-muted-gold);
+}
+
+.modal-work-title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--gold-soft);
+  line-height: 1.25;
+}
+
+.modal-composer-sub {
+  font-size: 1rem;
+  color: var(--text-muted-gold);
+  margin-top: 0.25rem;
+}
+
+.modal-mood-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+}
+
+.modal-mood-tag {
+  font-size: 0.82rem;
+  color: var(--gold-soft);
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.12rem 0.65rem;
+}
+
+.modal-section {
+  margin-bottom: 1.25rem;
+}
+
+.modal-sub-heading {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: var(--gold-primary);
+  margin-bottom: 0.4rem;
+}
+
+.modal-paragraph {
+  font-size: 1.03rem;
+  color: var(--text-ivory);
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* =========================================
+   9. Responsive Breakpoints (< 992px)
+   ========================================= */
+@media (max-width: 991px) {
+  .curatorial-grid {
+    grid-template-columns: 1fr;
+    gap: 1.85rem;
+  }
+
+  .modal-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .top-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-right-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .page-wrapper {
+    padding: 1.75rem 1.25rem 2.5rem;
+  }
+
+  .maestro-en-title {
+    font-size: 1.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .maestro-grid {
+    grid-template-columns: 1fr;
+  }
+}
