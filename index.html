@@ -97,11 +97,11 @@
       <!-- 右側導覽與畫廊區 -->
       <aside class="gallery-column" aria-label="大師畫廊與樂派篩選">
         <div class="era-tablist" role="tablist" aria-label="音樂樂派分類">
-          <button id="tab-all" class="era-pill active" type="button" role="tab" aria-selected="true" aria-controls="maestro-grid" data-era="All">ALL</button>
-          <button id="tab-baroque" class="era-pill" type="button" role="tab" aria-selected="false" aria-controls="maestro-grid" data-era="Baroque">BAROQUE</button>
-          <button id="tab-classical" class="era-pill" type="button" role="tab" aria-selected="false" aria-controls="maestro-grid" data-era="Classical">CLASSICAL</button>
-          <button id="tab-romantic" class="era-pill" type="button" role="tab" aria-selected="false" aria-controls="maestro-grid" data-era="Romantic">ROMANTIC</button>
-          <button id="tab-impressionism" class="era-pill" type="button" role="tab" aria-selected="false" aria-controls="maestro-grid" data-era="Impressionism">IMPRESSIONISM</button>
+          <button id="tab-all" class="era-pill active" type="button" role="tab" aria-selected="true" aria-controls="maestro-tabpanel" data-era="All">ALL</button>
+          <button id="tab-baroque" class="era-pill" type="button" role="tab" aria-selected="false" aria-controls="maestro-tabpanel" data-era="Baroque">BAROQUE</button>
+          <button id="tab-classical" class="era-pill" type="button" role="tab" aria-selected="false" aria-controls="maestro-tabpanel" data-era="Classical">CLASSICAL</button>
+          <button id="tab-romantic" class="era-pill" type="button" role="tab" aria-selected="false" aria-controls="maestro-tabpanel" data-era="Romantic">ROMANTIC</button>
+          <button id="tab-impressionism" class="era-pill" type="button" role="tab" aria-selected="false" aria-controls="maestro-tabpanel" data-era="Impressionism">IMPRESSIONISM</button>
         </div>
 
         <div class="gallery-section-header">
@@ -111,7 +111,10 @@
 
         <div class="gallery-divider" aria-hidden="true"></div>
 
-        <ul id="maestro-grid" class="maestro-grid"></ul>
+        <!-- 符合 WAI-ARIA tabpanel 規範的容器 -->
+        <div id="maestro-tabpanel" role="tabpanel" aria-labelledby="tab-all">
+          <ul id="maestro-grid" class="maestro-grid"></ul>
+        </div>
       </aside>
     </main>
   </div>
@@ -126,16 +129,17 @@
         <!-- 左側：AI 樂曲專屬意境插畫 + Spotify 播放器 -->
         <div class="modal-art-col">
           <div class="artwork-frame">
-            <img id="modal-artwork-img" class="artwork-img hidden" alt="">
+            <!-- 動態圖片插槽：僅在有合法 artworkUrl 時動態建立 <img> -->
+            <div id="modal-artwork-img-slot" class="hidden"></div>
             <canvas id="modal-artwork-canvas" class="artwork-canvas" width="560" height="420"></canvas>
             <span id="modal-art-style-badge" class="art-style-tag"></span>
           </div>
 
-          <!-- Spotify 嵌入式播放器區塊（僅於 trackId 已驗證填入時顯示） -->
+          <!-- Spotify 嵌入式播放器區塊 -->
           <div id="spotify-player-box" class="spotify-player-box hidden">
             <div class="spotify-box-header">
               <span class="spotify-status-label"><span aria-hidden="true">♫</span> SPOTIFY SALON STREAM</span>
-              <a id="spotify-external-link" class="spotify-open-link" href="#" target="_blank" rel="noopener noreferrer">在 Spotify 開啟 ↗</a>
+              <a id="spotify-external-link" class="spotify-open-link" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer">在 Spotify 開啟 ↗</a>
             </div>
             <div id="spotify-embed-mount" class="spotify-embed-mount"></div>
           </div>
