@@ -434,9 +434,9 @@ const MAESTROS = [
     bio: "傑出的德國女鋼琴家與作曲家，十一歲即成為聞名歐洲的音樂神童，首創背譜演奏現代音樂會傳統，作品高貴典雅且充滿堅韌詩意。",
     masterpieces: [
       {
-        title: "Three Romances",
-        titleZh: "三首浪漫曲",
-        opus: "OP. 11",
+        title: "Three Romances, No. 2",
+titleZh: "三首浪漫曲第二首（G 小調）",
+opus: "OP. 11, NO. 2",
         spotifyTrackId: "7cy55GfNoYvTsGAIQ1VLUE",
         moods: ["優雅浪漫", "深夜放鬆"],
         story: "巴黎巡演期間創作的詩意小品，將對羅伯特的思念與女性音樂家的獨立精神融入旋律。",
