@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="THE CLASSICAL OPUS — 古典鋼琴作曲家專題與名作典藏策展網站，收錄巴洛克、古典、浪漫與印象樂派大師生平、AI 樂曲意象畫廊與 Spotify 曲目賞析。">
+  <title>THE CLASSICAL OPUS | Piano Repertoire Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 純 JS Canvas 漂浮泛音背景 -->
+  <canvas id="notes-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-wrapper">
+    <!-- 頂部沙龍標頭 -->
+    <header class="top-header">
+      <div class="brand-block">
+        <span class="brand-clef" aria-hidden="true">𝄞</span>
+        <div class="brand-titles">
+          <span class="brand-kicker">PIANO REPERTOIRE ARCHIVE</span>
+          <h1 class="brand-main">THE CLASSICAL OPUS</h1>
+        </div>
+      </div>
+
+      <div class="header-right-group">
+        <button
+          id="toggle-mood-bar-btn"
+          class="mood-toggle-pill"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mood-curator-panel"
+        >
+          <span aria-hidden="true">✦</span> 今日情境推薦
+        </button>
+
+        <div class="score-signature" aria-hidden="true">
+          <div class="time-signature">
+            <span>4</span>
+            <span>4</span>
+          </div>
+          <span class="tempo-text">Andante con moto</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 情境曲目推薦抽屜 -->
+    <section id="mood-curator-panel" class="mood-panel hidden" aria-label="今日心情與聆聽情境推薦">
+      <div class="mood-panel-top">
+        <span class="mood-panel-label">✦ 選擇此刻聆聽心境，從典藏庫篩選專屬樂章：</span>
+        <div id="mood-tags-container" class="mood-pills-row" role="group" aria-label="心情標籤">
+          <button class="mood-pill" type="button" data-mood="深夜放鬆" aria-pressed="false">#深夜放鬆</button>
+          <button class="mood-pill" type="button" data-mood="激昂澎湃" aria-pressed="false">#激昂澎湃</button>
+          <button class="mood-pill" type="button" data-mood="優雅浪漫" aria-pressed="false">#優雅浪漫</button>
+          <button class="mood-pill" type="button" data-mood="詩意冥想" aria-pressed="false">#詩意冥想</button>
+          <button class="mood-pill" type="button" data-mood="明朗輕快" aria-pressed="false">#明朗輕快</button>
+        </div>
+      </div>
+      <div id="mood-results-area" class="mood-results-area hidden" aria-live="polite">
+        <div id="mood-results-grid" class="mood-results-grid"></div>
+      </div>
+    </section>
+
+    <!-- 主雙欄策展佈局 -->
+    <main class="curatorial-grid">
+      <!-- 左側主展區卡片 -->
+      <section id="showcase-panel" class="showcase-card" aria-label="作曲家典藏主展區">
+        <span class="corner-ornament" aria-hidden="true"></span>
+
+        <div id="showcase-content" class="showcase-inner" aria-live="polite">
+          <div class="showcase-top-meta">
+            <span id="maestro-era" class="era-label"></span>
+            <span id="maestro-years" class="years-label"></span>
+          </div>
+
+          <h2 id="maestro-name-en" class="maestro-en-title"></h2>
+          <p id="maestro-subtitle" class="maestro-zh-subtitle"></p>
+
+          <div class="staff-lines" aria-hidden="true"></div>
+
+          <blockquote id="maestro-quote" class="maestro-quote"></blockquote>
+
+          <p id="maestro-bio" class="maestro-bio"></p>
+
+          <div class="masterpieces-box">
+            <div class="masterpieces-header">
+              <h3 class="masterpieces-title">SELECTED MASTERPIECES</h3>
+              <span class="masterpieces-tip">點擊曲目開啟 AI 意象賞析與自動播放</span>
+            </div>
+            <ul id="masterpieces-list" class="masterpieces-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右側導覽與畫廊區 -->
+      <aside class="gallery-column" aria-label="大師畫廊與樂派篩選">
+        <div class="era-tablist" role="tablist" aria-label="音樂樂派分類">
+          <button id="tab-all" class="era-pill active" type="button" role="tab" aria-selected="true" aria-controls="maestro-grid" data-era="All">ALL</button>
+          <button id="tab-baroque" class="era-pill" type="button" role="tab" aria-selected="false" aria-controls="maestro-grid" data-era="Baroque">BAROQUE</button>
+          <button id="tab-classical" class="era-pill" type="button" role="tab" aria-selected="false" aria-controls="maestro-grid" data-era="Classical">CLASSICAL</button>
+          <button id="tab-romantic" class="era-pill" type="button" role="tab" aria-selected="false" aria-controls="maestro-grid" data-era="Romantic">ROMANTIC</button>
+          <button id="tab-impressionism" class="era-pill" type="button" role="tab" aria-selected="false" aria-controls="maestro-grid" data-era="Impressionism">IMPRESSIONISM</button>
+        </div>
+
+        <div class="gallery-section-header">
+          <h2 class="gallery-heading"><span aria-hidden="true">✦</span> MAESTRO GALLERY</h2>
+          <span class="gallery-instruction">點選卡片切換大師檔案</span>
+        </div>
+
+        <div class="gallery-divider" aria-hidden="true"></div>
+
+        <ul id="maestro-grid" class="maestro-grid"></ul>
+      </aside>
+    </main>
+  </div>
+
+  <!-- AI 樂曲意象畫廊賞析彈窗 (Modal) -->
+  <div id="artwork-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-work-title">
+    <div class="modal-card">
+      <span class="corner-ornament" aria-hidden="true"></span>
+      <button id="modal-close-btn" class="modal-close-btn" type="button" aria-label="關閉賞析視窗">✕</button>
+
+      <div class="modal-layout">
+        <!-- 左側：AI 樂曲專屬意境插畫 + Spotify 播放器 -->
+        <div class="modal-art-col">
+          <div class="artwork-frame">
+            <img id="modal-artwork-img" class="artwork-img hidden" alt="AI 樂曲意境插畫">
+            <canvas id="modal-artwork-canvas" class="artwork-canvas" width="560" height="420"></canvas>
+            <span id="modal-art-style-badge" class="art-style-tag"></span>
+          </div>
+
+          <!-- Spotify 嵌入式自動播放區塊 -->
+          <div class="spotify-player-box">
+            <div class="spotify-box-header">
+              <span class="spotify-status-label"><span aria-hidden="true">♫</span> SPOTIFY SALON STREAM</span>
+              <a id="spotify-external-link" class="spotify-open-link" href="#" target="_blank" rel="noopener noreferrer">在 Spotify 開啟 ↗</a>
+            </div>
+            <div id="spotify-embed-mount" class="spotify-embed-mount"></div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-top">
+              <span class="prompt-title">✦ GEMINI ARTWORK PROMPT</span>
+              <button id="copy-prompt-btn" class="copy-prompt-btn" type="button">複製提示詞</button>
+            </div>
+            <p id="modal-art-prompt" class="prompt-content"></p>
+          </div>
+        </div>
+
+        <!-- 右側：創作背景與聆聽重點 -->
+        <div class="modal-text-col">
+          <div class="modal-meta-line">
+            <span id="modal-era-label" class="era-label"></span>
+            <span id="modal-opus-label" class="opus-badge"></span>
+          </div>
+
+          <h2 id="modal-work-title" class="modal-work-title"></h2>
+          <p id="modal-composer-sub" class="modal-composer-sub"></p>
+
+          <div id="modal-mood-pills" class="modal-mood-pills"></div>
+
+          <div class="staff-lines compact" aria-hidden="true"></div>
+
+          <div class="modal-section">
+            <h3 class="modal-sub-heading">創作背景與樂曲故事</h3>
+            <p id="modal-story-text" class="modal-paragraph"></p>
+          </div>
+
+          <div class="modal-section">
+            <h3 class="modal-sub-heading">聆聽重點與音響意象</h3>
+            <p id="modal-listening-text" class="modal-paragraph"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spotify 官方 IFrame API -->
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+  <script src="script.js"></script>
+</body>
+</html>
