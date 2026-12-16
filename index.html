@@ -87,7 +87,7 @@
           <div class="masterpieces-box">
             <div class="masterpieces-header">
               <h3 class="masterpieces-title">SELECTED MASTERPIECES</h3>
-              <span class="masterpieces-tip">點擊曲目開啟 AI 意象賞析與自動播放</span>
+              <span class="masterpieces-tip">點擊曲目開啟 AI 意象賞析</span>
             </div>
             <ul id="masterpieces-list" class="masterpieces-list"></ul>
           </div>
@@ -131,13 +131,18 @@
             <span id="modal-art-style-badge" class="art-style-tag"></span>
           </div>
 
-          <!-- Spotify 嵌入式自動播放區塊 -->
-          <div class="spotify-player-box">
+          <!-- Spotify 嵌入式播放器區塊（僅於 trackId 已驗證填入時顯示並載入） -->
+          <div id="spotify-player-box" class="spotify-player-box hidden">
             <div class="spotify-box-header">
               <span class="spotify-status-label"><span aria-hidden="true">♫</span> SPOTIFY SALON STREAM</span>
               <a id="spotify-external-link" class="spotify-open-link" href="#" target="_blank" rel="noopener noreferrer">在 Spotify 開啟 ↗</a>
             </div>
             <div id="spotify-embed-mount" class="spotify-embed-mount"></div>
+          </div>
+
+          <!-- 尚未驗證音軌時的提示區塊 -->
+          <div id="spotify-unverified-notice" class="spotify-unverified-notice">
+            <span>♫ 曲目音軌尚未完成 Spotify 頁面驗證，暫不載入播放器以確保曲目正確性。</span>
           </div>
 
           <div class="prompt-card">
