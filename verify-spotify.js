@@ -138,5 +138,3 @@ async function main() {
 }
 
 main().catch(console.error);
-verify-spotify.js
-4 KB
