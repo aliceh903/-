@@ -1,6 +1,6 @@
 /**
  * THE CLASSICAL OPUS - Piano Repertoire Archive
- * 所有 spotifyTrackId 均已清空為 ""（尚未驗證），待實際開啟 Spotify 頁面核對後填入 22 碼 Track ID。
+ * 包含 12 位古典鋼琴大師典藏、AI 意象畫廊與 Spotify 安全驗證播放控制
  */
 const MAESTROS = [
   {
@@ -609,10 +609,16 @@ function isValidSpotifyTrackId(trackId) {
   return typeof trackId === "string" && /^[A-Za-z0-9]{22}$/.test(trackId.trim());
 }
 
+function clearMountChildren(el) {
+  while (el.firstChild) {
+    el.removeChild(el.firstChild);
+  }
+}
+
 function loadAndPlaySpotifyTrack(rawTrackId) {
   const trackId = (rawTrackId || "").trim();
 
-  // 若尚未驗證（留空或非合法 22 碼 Track ID），立即停止播放並隱藏播放器，絕不載入錯誤音樂
+  // 若尚未驗證（留空或非合法 22 碼 Track ID），立即停止播放並隱藏播放器
   if (!isValidSpotifyTrackId(trackId)) {
     pauseSpotifyPlayback();
     pendingSpotifyTrackId = null;
@@ -628,16 +634,16 @@ function loadAndPlaySpotifyTrack(rawTrackId) {
   const webUrl = `https://open.spotify.com/track/${trackId}`;
   spotifyExternalLink.href = webUrl;
 
+  // 若 IFrame API 尚未載入完成，暫存待播 ID 並掛載標準嵌入式播放器
   if (!spotifyIframeApi) {
     pendingSpotifyTrackId = trackId;
-    while (spotifyEmbedMount.firstChild) {
-      spotifyEmbedMount.removeChild(spotifyEmbedMount.firstChild);
-    }
+    clearMountChildren(spotifyEmbedMount);
+
     const fallbackIframe = document.createElement("iframe");
     fallbackIframe.src = `https://open.spotify.com/embed/track/${trackId}?utm_source=generator&theme=0`;
     fallbackIframe.width = "100%";
     fallbackIframe.height = "80";
-    fallbackIframe.frameBorder = "0";
+    fallbackIframe.style.border = "0";
     fallbackIframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
     fallbackIframe.loading = "eager";
     fallbackIframe.title = "Spotify Classical Track Player";
@@ -645,7 +651,9 @@ function loadAndPlaySpotifyTrack(rawTrackId) {
     return;
   }
 
+  // 若已有官方控制器，先暫停再載入新曲目並嘗試自動播放
   if (spotifyEmbedController) {
+    pendingSpotifyTrackId = null;
     pauseSpotifyPlayback();
     spotifyEmbedController.loadEntity(spotifyUri);
     if (isSpotifyReady) {
@@ -653,16 +661,17 @@ function loadAndPlaySpotifyTrack(rawTrackId) {
         try {
           spotifyEmbedController.play();
         } catch (err) {
-          // 若瀏覽器政策限制自動播放，保留手動播放介面
+          // 瀏覽器政策阻擋時維持手動點擊介面
         }
       }, 250);
     }
     return;
   }
 
-  while (spotifyEmbedMount.firstChild) {
-    spotifyEmbedMount.removeChild(spotifyEmbedMount.firstChild);
-  }
+  // 首次建立官方 EmbedController（先清空可能存在的備援 iframe）
+  pendingSpotifyTrackId = null;
+  clearMountChildren(spotifyEmbedMount);
+
   const targetDiv = document.createElement("div");
   spotifyEmbedMount.appendChild(targetDiv);
 
@@ -680,7 +689,7 @@ function loadAndPlaySpotifyTrack(rawTrackId) {
       try {
         controller.play();
       } catch (err) {
-        // 若瀏覽器政策限制自動播放，保留手動播放介面
+        // 瀏覽器政策阻擋時維持手動點擊介面
       }
     });
   });
@@ -835,9 +844,7 @@ function openArtworkModal(maestro, work) {
   modalStoryText.textContent = work.story;
   modalListeningText.textContent = work.listeningFocus;
 
-  while (modalMoodPills.firstChild) {
-    modalMoodPills.removeChild(modalMoodPills.firstChild);
-  }
+  clearMountChildren(modalMoodPills);
   (work.moods || []).forEach((mood) => {
     const span = document.createElement("span");
     span.className = "modal-mood-tag";
@@ -851,6 +858,7 @@ function openArtworkModal(maestro, work) {
     modalArtworkImg.classList.remove("hidden");
     modalArtworkCanvas.classList.add("hidden");
   } else {
+    modalArtworkImg.removeAttribute("src");
     modalArtworkImg.classList.add("hidden");
     modalArtworkCanvas.classList.remove("hidden");
     paintProceduralArt(modalArtworkCanvas, work, maestro.filterEra);
@@ -877,22 +885,71 @@ modalCloseBtn.addEventListener("click", closeArtworkModal);
 artworkModal.addEventListener("click", (e) => {
   if (e.target === artworkModal) closeArtworkModal();
 });
+
+// 彈窗鍵盤無障礙：ESC 關閉與 Focus Trap
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !artworkModal.classList.contains("hidden")) {
+  if (artworkModal.classList.contains("hidden")) return;
+
+  if (e.key === "Escape") {
     closeArtworkModal();
+    return;
+  }
+
+  if (e.key === "Tab") {
+    const focusable = artworkModal.querySelectorAll(
+      'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+    );
+    if (focusable.length === 0) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   }
 });
 
+// 複製提示詞（含非 HTTPS 環境備援）
 copyPromptBtn.addEventListener("click", () => {
   const text = modalArtPrompt.textContent;
   if (!text) return;
-  navigator.clipboard.writeText(text).then(() => {
+
+  const markCopied = () => {
     copyPromptBtn.textContent = "已複製 ✓";
     window.setTimeout(() => {
       copyPromptBtn.textContent = "複製提示詞";
     }, 1800);
-  });
+  };
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(markCopied).catch(() => {
+      fallbackCopyText(text, markCopied);
+    });
+  } else {
+    fallbackCopyText(text, markCopied);
+  }
 });
+
+function fallbackCopyText(text, onSuccess) {
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+  try {
+    document.execCommand("copy");
+    onSuccess();
+  } catch (err) {
+    // 忽略不支援剪貼簿之環境
+  }
+  document.body.removeChild(textarea);
+}
 
 // =========================================
 // 今日心情 / 聆聽情境推薦邏輯
@@ -904,9 +961,7 @@ toggleMoodBarBtn.addEventListener("click", () => {
 });
 
 function renderMoodRecommendations(mood) {
-  while (moodResultsGrid.firstChild) {
-    moodResultsGrid.removeChild(moodResultsGrid.firstChild);
-  }
+  clearMountChildren(moodResultsGrid);
 
   const matched = [];
   MAESTROS.forEach((maestro) => {
@@ -922,6 +977,7 @@ function renderMoodRecommendations(mood) {
     card.className = "mood-rec-card";
     card.setAttribute("tabindex", "0");
     card.setAttribute("role", "button");
+    card.setAttribute("aria-label", `開啟 ${maestro.nameEn} - ${work.title} 意象賞析`);
 
     const top = document.createElement("div");
     top.className = "rec-top";
@@ -1013,9 +1069,7 @@ function renderShowcase(maestro, animate = true) {
     maestroQuoteEl.textContent = maestro.quote;
     maestroBioEl.textContent = maestro.bio;
 
-    while (masterpiecesListEl.firstChild) {
-      masterpiecesListEl.removeChild(masterpiecesListEl.firstChild);
-    }
+    clearMountChildren(masterpiecesListEl);
 
     maestro.masterpieces.forEach((work) => {
       const li = document.createElement("li");
@@ -1074,9 +1128,7 @@ function renderGallery() {
     renderShowcase(filtered[0], true);
   }
 
-  while (maestroGridEl.firstChild) {
-    maestroGridEl.removeChild(maestroGridEl.firstChild);
-  }
+  clearMountChildren(maestroGridEl);
 
   filtered.forEach((maestro) => {
     const isSelected = maestro.id === selectedMaestroId;
@@ -1084,7 +1136,8 @@ function renderGallery() {
     const card = document.createElement("li");
     card.className = isSelected ? "maestro-card selected" : "maestro-card";
     card.setAttribute("tabindex", "0");
-    card.setAttribute("aria-pressed", String(isSelected));
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-current", isSelected ? "true" : "false");
     card.setAttribute("aria-label", `${maestro.nameEn} - ${maestro.era}`);
 
     const enName = document.createElement("h3");
@@ -1129,7 +1182,7 @@ function updateGallerySelectionUI() {
     if (!maestro) return;
     const isSelected = maestro.id === selectedMaestroId;
     card.classList.toggle("selected", isSelected);
-    card.setAttribute("aria-pressed", String(isSelected));
+    card.setAttribute("aria-current", isSelected ? "true" : "false");
   });
 }
 
