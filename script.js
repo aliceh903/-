@@ -542,6 +542,120 @@ const MAESTROS = [
 // =========================================
 // 狀態管理 (State)
 // =========================================
+
+function parseSpotifyCSV(text) {
+  const rows = [];
+  let row = [], field = "", quoted = false;
+
+  text = text.replace(/^\uFEFF/, "");
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+
+    if (ch === '"') {
+      if (quoted && text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else {
+        quoted = !quoted;
+      }
+    } else if (ch === "," && !quoted) {
+      row.push(field);
+      field = "";
+    } else if ((ch === "\n" || ch === "\r") && !quoted) {
+      if (ch === "\r" && text[i + 1] === "\n") i++;
+      row.push(field);
+      field = "";
+      if (row.some(v => v !== "")) rows.push(row);
+      row = [];
+    } else {
+      field += ch;
+    }
+  }
+
+  if (quoted) throw new Error("CSV 引號不完整");
+  if (field !== "" || row.length) {
+    row.push(field);
+    rows.push(row);
+  }
+
+  const [headers, ...data] = rows;
+  if (!headers ||
+      !["composer", "title", "id"].every(h => headers.includes(h))) {
+    throw new Error("CSV 欄位不完整");
+  }
+
+  return data.map((values, index) => {
+    if (values.length !== headers.length) {
+      throw new Error(`CSV 第 ${index + 2} 列格式錯誤`);
+    }
+    return Object.fromEntries(
+      headers.map((h, i) => [h, values[i]])
+    );
+  });
+}
+
+async function loadSpotifyTracksFromCSV() {
+  // 防止 CSV 載入失敗時誤用舊 ID
+  MAESTROS.forEach(maestro => {
+    maestro.masterpieces.forEach(work => {
+      work.spotifyTrackId = "";
+    });
+  });
+
+  const response = await fetch("./spotify-tracks.csv", {
+    cache: "no-store"
+  });
+
+  if (!response.ok) {
+    throw new Error(`無法讀取 CSV：HTTP ${response.status}`);
+  }
+
+  const tracks = parseSpotifyCSV(await response.text());
+  const findKey = (composer, title) =>
+    `${composer.trim().toUpperCase()}|${title.trim().toUpperCase()}`;
+
+  const lookup = new Map();
+  for (const track of tracks) {
+    const key = findKey(track.composer, track.title);
+    if (lookup.has(key)) {
+      throw new Error(`CSV 重複作品：${key}`);
+    }
+    lookup.set(key, track);
+  }
+
+  let matched = 0;
+  for (const maestro of MAESTROS) {
+    for (const work of maestro.masterpieces) {
+      let title = work.title;
+
+      // 目前網站原始曲名與修正版 CSV 不一致
+      if (maestro.id === "claraschumann" &&
+          work.title === "Three Romances") {
+        title = "Three Romances, No. 2";
+      }
+
+      const track = lookup.get(findKey(maestro.nameEn, title));
+      if (!track) {
+        throw new Error(`CSV 找不到：${maestro.nameEn} / ${title}`);
+      }
+
+      if (!/^[A-Za-z0-9]{22}$/.test(track.id)) {
+        throw new Error(`Spotify ID 不合法：${title}`);
+      }
+
+      work.spotifyTrackId = track.id;
+      matched++;
+    }
+  }
+
+  if (matched !== tracks.length) {
+    throw new Error(`曲目數量不符：網站 ${matched}，CSV ${tracks.length}`);
+  }
+
+  console.log(`Spotify CSV 載入成功：${matched} 首`);
+}
+
 let currentEra = "All";
 let selectedMaestroId = "chopin";
 let activeMood = null;
@@ -1304,8 +1418,19 @@ eraPills.forEach((pill) => {
 // =========================================
 // 初始化渲染
 // =========================================
-document.addEventListener("DOMContentLoaded", () => {
-  const initialMaestro = MAESTROS.find((m) => m.id === selectedMaestroId) || MAESTROS[0];
+
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    await loadSpotifyTracksFromCSV();
+  } catch (error) {
+    console.error("Spotify CSV 載入失敗：", error);
+    alert("Spotify 曲目資料載入失敗，請檢查 CSV。");
+  }
+
+  const initialMaestro =
+    MAESTROS.find(m => m.id === selectedMaestroId) || MAESTROS[0];
+
   renderShowcase(initialMaestro, false);
   renderGallery();
 });
+
